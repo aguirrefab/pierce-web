@@ -48,7 +48,7 @@ function userResponse() {
     is_active: true,
     must_change_password: false,
     global_scope: true,
-    journal_slugs: [],
+    journal_scopes: [],
     created_at: '2026-01-01T00:00:00Z',
     last_login_at: null,
   };

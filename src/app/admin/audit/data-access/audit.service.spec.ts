@@ -9,8 +9,8 @@ const BASE_URL = 'http://localhost:8000/api/v1';
 
 const entry: AuditEntry = {
   id: 'a1',
-  created_at: '2026-01-01T00:00:00Z',
-  username: 'super1',
+  at: '2026-01-01T00:00:00Z',
+  actor: 'super1',
   action: 'user.create',
   object_type: 'user',
   object_id: 'u2',

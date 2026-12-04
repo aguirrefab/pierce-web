@@ -15,20 +15,20 @@ export type UserFormSubmission =
 interface CreateFormPayload {
   username: string;
   full_name: string;
-  email: string;
+  email: string | null;
   role: Role;
   password: string;
   global_scope: boolean;
-  journal_slugs: string[];
+  journal_scopes: string[];
 }
 
 interface UpdateFormPayload {
   full_name: string;
-  email: string;
+  email: string | null;
   role: Role;
   is_active: boolean;
   global_scope: boolean;
-  journal_slugs: string[];
+  journal_scopes: string[];
 }
 
 interface UserFormControls {
@@ -39,7 +39,7 @@ interface UserFormControls {
   is_active: FormControl<boolean>;
   password: FormControl<string>;
   global_scope: FormControl<boolean>;
-  journal_slugs: FormControl<string>;
+  journal_scopes: FormControl<string>;
 }
 
 const ALL_ROLES: Role[] = ['editor', 'admin', 'superadmin'];
@@ -85,7 +85,7 @@ export class UserForm {
     full_name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     email: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.email],
+      validators: [Validators.email],
     }),
     role: new FormControl<Role>('editor', { nonNullable: true, validators: [Validators.required] }),
     is_active: new FormControl(true, { nonNullable: true }),
@@ -94,7 +94,7 @@ export class UserForm {
       validators: [Validators.required, Validators.minLength(10)],
     }),
     global_scope: new FormControl(false, { nonNullable: true }),
-    journal_slugs: new FormControl('', { nonNullable: true }),
+    journal_scopes: new FormControl('', { nonNullable: true }),
   });
 
   constructor() {
@@ -104,12 +104,12 @@ export class UserForm {
         this.form.reset({
           username: user.username,
           full_name: user.full_name,
-          email: user.email,
+          email: user.email ?? '',
           role: user.role,
           is_active: user.is_active,
           password: '',
           global_scope: user.global_scope,
-          journal_slugs: user.journal_slugs.join(', '),
+          journal_scopes: user.journal_scopes.join(', '),
         });
         this.form.controls.username.disable();
         this.form.controls.password.disable();
@@ -122,7 +122,7 @@ export class UserForm {
           is_active: true,
           password: '',
           global_scope: false,
-          journal_slugs: '',
+          journal_scopes: '',
         });
         this.form.controls.username.enable();
         this.form.controls.password.enable();
@@ -131,7 +131,7 @@ export class UserForm {
   }
 
   private parseJournalSlugs(): string[] {
-    return this.form.controls.journal_slugs
+    return this.form.controls.journal_scopes
       .getRawValue()
       .split(',')
       .map((slug) => slug.trim())
@@ -152,11 +152,11 @@ export class UserForm {
         mode: 'update',
         payload: {
           full_name: value.full_name,
-          email: value.email,
+          email: value.email.trim() || null,
           role: value.role,
           is_active: value.is_active,
           global_scope: value.global_scope,
-          journal_slugs: journalSlugs,
+          journal_scopes: journalSlugs,
         },
       });
     } else {
@@ -165,11 +165,11 @@ export class UserForm {
         payload: {
           username: value.username,
           full_name: value.full_name,
-          email: value.email,
+          email: value.email.trim() || null,
           role: value.role,
           password: value.password,
           global_scope: value.global_scope,
-          journal_slugs: journalSlugs,
+          journal_scopes: journalSlugs,
         },
       });
     }

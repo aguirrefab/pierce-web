@@ -17,7 +17,7 @@ import { AuditEntry } from '../../data-access/audit.model';
 import { AUDIT_COPY } from '../../audit.copy';
 import { UiEmptyState } from '../../../../shared/ui/empty-state/empty-state';
 
-const DISPLAYED_COLUMNS = ['created_at', 'username', 'action', 'object_type', 'object_id'] as const;
+const DISPLAYED_COLUMNS = ['at', 'actor', 'action', 'object_type', 'object_id'] as const;
 const PAGE_SIZE_OPTIONS = [10, 25, 50] as const;
 
 /** Route-level container for `/admin/audit` (superadmin-only): a client-side paginated table. */

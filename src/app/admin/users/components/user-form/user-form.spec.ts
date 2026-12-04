@@ -12,7 +12,7 @@ const existingUser: User = {
   is_active: true,
   must_change_password: false,
   global_scope: false,
-  journal_slugs: ['revista-x'],
+  journal_scopes: ['revista-x'],
   created_at: '2026-01-01T00:00:00Z',
   last_login_at: null,
 };
@@ -60,7 +60,7 @@ describe('UserForm', () => {
         role: 'editor',
         password: 'initialpass1',
         global_scope: false,
-        journal_slugs: [],
+        journal_scopes: [],
       },
     });
   });
@@ -87,7 +87,7 @@ describe('UserForm', () => {
     expect(root.textContent).toContain('Debe tener al menos 10 caracteres.');
   });
 
-  it('edit mode: disables username and password, pre-fills fields, and parses journal_slugs', async () => {
+  it('edit mode: disables username and password, pre-fills fields, and parses journal_scopes', async () => {
     const fixture = TestBed.createComponent(UserForm);
     fixture.componentRef.setInput('user', existingUser);
     await fixture.whenStable();
@@ -117,7 +117,7 @@ describe('UserForm', () => {
         role: existingUser.role,
         is_active: existingUser.is_active,
         global_scope: existingUser.global_scope,
-        journal_slugs: ['revista-x'],
+        journal_scopes: ['revista-x'],
       },
     });
   });
