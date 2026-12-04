@@ -1,9 +1,11 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
+import { AuthService } from './auth/data-access/auth.service';
 import { apiErrorInterceptor } from './shared/api/api-error.interceptor';
+import { authSessionInterceptor } from './shared/api/auth-session.interceptor';
 import { credentialsInterceptor } from './shared/api/credentials.interceptor';
 
 // `@angular/platform-browser/animations` (used by Material's dialog/snackbar/ripple) still
@@ -16,9 +18,15 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideNoopAnimations(),
     provideRouter(routes),
-    // Order matters: requests flow credentials -> apiError -> backend. The auth feature
-    // (pierce-foundation W2) adds `authSessionInterceptor` between these two, plus the
-    // `provideAppInitializer` session bootstrap.
-    provideHttpClient(withInterceptors([credentialsInterceptor, apiErrorInterceptor])),
+    // Order matters: requests flow credentials -> authSession -> apiError -> backend, so
+    // responses unwind in reverse — apiError maps the raw HttpErrorResponse to an ApiError
+    // first (closest to the backend), authSession reacts to its .status (401/403), and
+    // credentials passes everything through untouched.
+    provideHttpClient(
+      withInterceptors([credentialsInterceptor, authSessionInterceptor, apiErrorInterceptor]),
+    ),
+    // Resolves the current session (GET /auth/status) before the app renders, so router
+    // guards and the toolbar's user menu never see a flash of "logged out" state.
+    provideAppInitializer(() => inject(AuthService).bootstrap()),
   ],
 };

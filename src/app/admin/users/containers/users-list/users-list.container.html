@@ -1,0 +1,104 @@
+<div class="users-list__header">
+  <h1>{{ copy.usersTitle }}</h1>
+  <button type="button" mat-flat-button color="primary" (click)="openCreateDialog()">
+    <mat-icon aria-hidden="true">person_add</mat-icon>
+    {{ copy.newUser }}
+  </button>
+</div>
+
+@if (usersResource.isLoading() && !usersResource.value()) {
+  <p class="loading-row">
+    <mat-progress-spinner diameter="20" mode="indeterminate" /> Cargando usuarios…
+  </p>
+} @else if (!usersResource.value()?.length) {
+  <ui-empty-state [title]="copy.usersEmptyTitle" [description]="copy.usersEmptyDescription" />
+} @else {
+  <mat-card appearance="outlined" class="users-list__card">
+    <div class="users-list__scroll">
+      <table mat-table [dataSource]="usersResource.value()!" class="users-list__table">
+        <caption class="users-list__caption">
+          {{ copy.usersTitle }}
+        </caption>
+
+        <ng-container matColumnDef="username">
+          <th mat-header-cell *matHeaderCellDef scope="col">{{ copy.tableUsername }}</th>
+          <td mat-cell *matCellDef="let user">{{ user.username }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="full_name">
+          <th mat-header-cell *matHeaderCellDef scope="col">{{ copy.tableFullName }}</th>
+          <td mat-cell *matCellDef="let user">{{ user.full_name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef scope="col">{{ copy.tableEmail }}</th>
+          <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="role">
+          <th mat-header-cell *matHeaderCellDef scope="col">{{ copy.tableRole }}</th>
+          <td mat-cell *matCellDef="let user">
+            <ui-badge [tone]="user.role === 'editor' ? 'neutral' : 'info'">
+              {{ roleLabel(user.role) }}
+            </ui-badge>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="is_active">
+          <th mat-header-cell *matHeaderCellDef scope="col">{{ copy.tableActive }}</th>
+          <td mat-cell *matCellDef="let user">
+            <ui-badge [tone]="user.is_active ? 'success' : 'neutral'">
+              {{ user.is_active ? copy.activeLabel : copy.inactiveLabel }}
+            </ui-badge>
+            @if (user.must_change_password) {
+              <ui-badge tone="warning">{{ copy.mustChangePasswordBadge }}</ui-badge>
+            }
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="last_login_at">
+          <th mat-header-cell *matHeaderCellDef scope="col">{{ copy.tableLastLogin }}</th>
+          <td mat-cell *matCellDef="let user">{{ formatLastLogin(user.last_login_at) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef scope="col">{{ copy.tableActions }}</th>
+          <td mat-cell *matCellDef="let user">
+            @if (canManage(user)) {
+              <button
+                type="button"
+                mat-icon-button
+                [attr.aria-label]="'Editar ' + user.username"
+                matTooltip="Editar"
+                (click)="openEditDialog(user)"
+              >
+                <mat-icon aria-hidden="true">edit</mat-icon>
+              </button>
+              <button
+                type="button"
+                mat-icon-button
+                [attr.aria-label]="'Restablecer contraseña de ' + user.username"
+                matTooltip="{{ copy.resetPasswordAction }}"
+                (click)="openResetPasswordDialog(user)"
+              >
+                <mat-icon aria-hidden="true">lock_reset</mat-icon>
+              </button>
+              <button
+                type="button"
+                mat-icon-button
+                [attr.aria-label]="(user.is_active ? copy.deactivateAction : copy.activateAction) + ' ' + user.username"
+                [matTooltip]="user.is_active ? copy.deactivateAction : copy.activateAction"
+                (click)="toggleActive(user)"
+              >
+                <mat-icon aria-hidden="true">{{ user.is_active ? 'block' : 'check_circle' }}</mat-icon>
+              </button>
+            }
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns" class="users-list__row"></tr>
+      </table>
+    </div>
+  </mat-card>
+}

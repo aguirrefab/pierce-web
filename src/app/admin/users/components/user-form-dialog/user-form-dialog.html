@@ -1,0 +1,10 @@
+<h2 mat-dialog-title>{{ data.titleText }}</h2>
+<mat-dialog-content>
+  <app-user-form
+    [user]="data.user"
+    [availableRoles]="data.availableRoles"
+    [submitLabel]="data.submitLabel"
+    (save)="dialogRef.close($event)"
+    (cancelled)="dialogRef.close()"
+  />
+</mat-dialog-content>

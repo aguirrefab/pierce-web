@@ -1,0 +1,55 @@
+<div class="login-page">
+  <mat-card appearance="outlined" class="login-page__card">
+    <div class="login-page__brand">
+      <h1 class="login-page__title">{{ copy.appTitle }}</h1>
+    </div>
+    <h2 class="login-page__subtitle">{{ copy.loginTitle }}</h2>
+
+    <form class="login-page__form" [formGroup]="form" (ngSubmit)="submit()">
+      <mat-form-field class="login-page__field">
+        <mat-label>{{ copy.usernameLabel }}</mat-label>
+        <input matInput type="text" formControlName="username" autocomplete="username" required />
+        @if (form.controls.username.invalid && form.controls.username.touched) {
+          <mat-error>{{ copy.usernameRequired }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field class="login-page__field">
+        <mat-label>{{ copy.passwordLabel }}</mat-label>
+        <input
+          matInput
+          [type]="hidePassword() ? 'password' : 'text'"
+          formControlName="password"
+          autocomplete="current-password"
+          required
+        />
+        <button
+          type="button"
+          mat-icon-button
+          matSuffix
+          [attr.aria-label]="hidePassword() ? copy.showPassword : copy.hidePassword"
+          (click)="togglePasswordVisibility()"
+        >
+          <mat-icon aria-hidden="true">{{ hidePassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
+        </button>
+        @if (form.controls.password.invalid && form.controls.password.touched) {
+          <mat-error>{{ copy.passwordRequired }}</mat-error>
+        }
+      </mat-form-field>
+
+      @if (errorMessage()) {
+        <p class="login-page__error" role="alert">{{ errorMessage() }}</p>
+      }
+
+      <button
+        type="submit"
+        mat-flat-button
+        color="primary"
+        class="login-page__submit"
+        [disabled]="pending()"
+      >
+        {{ pending() ? copy.loginPending : copy.loginAction }}
+      </button>
+    </form>
+  </mat-card>
+</div>
