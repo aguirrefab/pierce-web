@@ -1,0 +1,36 @@
+:host {
+  display: inline-flex;
+}
+
+mat-chip-set {
+  display: inline-flex;
+}
+
+.ui-badge {
+  font-weight: 600;
+
+  &.ui-badge--success {
+    --mat-chip-elevated-container-color: var(--color-success-bg);
+    --mat-chip-label-text-color: var(--color-success);
+  }
+
+  &.ui-badge--warning {
+    --mat-chip-elevated-container-color: var(--color-warning-bg);
+    --mat-chip-label-text-color: var(--color-warning);
+  }
+
+  &.ui-badge--danger {
+    --mat-chip-elevated-container-color: var(--color-danger-bg);
+    --mat-chip-label-text-color: var(--color-danger);
+  }
+
+  &.ui-badge--info {
+    --mat-chip-elevated-container-color: var(--color-info-bg);
+    --mat-chip-label-text-color: var(--color-info);
+  }
+
+  &.ui-badge--neutral {
+    --mat-chip-elevated-container-color: var(--color-neutral-bg);
+    --mat-chip-label-text-color: var(--color-neutral);
+  }
+}

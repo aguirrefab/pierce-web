@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+
+.ui-empty-state {
+  text-align: center;
+  border-style: dashed;
+
+  mat-card-content {
+    padding: var(--space-4);
+  }
+
+  &__icon {
+    width: 2rem;
+    height: 2rem;
+    font-size: 2rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-2);
+  }
+
+  &__title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+    margin: 0 0 var(--space-2);
+  }
+
+  &__description {
+    margin: 0 0 var(--space-4);
+  }
+}

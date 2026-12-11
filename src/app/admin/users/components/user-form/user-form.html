@@ -1,0 +1,61 @@
+<form class="user-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <mat-form-field class="user-form__field">
+    <mat-label>{{ copy.usernameLabel }}</mat-label>
+    <input matInput type="text" formControlName="username" autocomplete="username" required />
+    @if (form.controls.username.invalid && form.controls.username.touched) {
+      <mat-error>{{ copy.usernameRequired }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field class="user-form__field">
+    <mat-label>{{ copy.fullNameLabel }}</mat-label>
+    <input matInput type="text" formControlName="full_name" required />
+  </mat-form-field>
+
+  <mat-form-field class="user-form__field">
+    <mat-label>{{ copy.emailLabel }}</mat-label>
+    <input matInput type="email" formControlName="email" autocomplete="email" />
+    @if (form.controls.email.invalid && form.controls.email.touched) {
+      <mat-error>{{ copy.emailInvalid }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field class="user-form__field">
+    <mat-label>{{ copy.roleLabel }}</mat-label>
+    <mat-select formControlName="role" required>
+      @for (role of availableRoles(); track role) {
+        <mat-option [value]="role">{{ roleLabel[role] }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  @if (isEditing()) {
+    <mat-checkbox formControlName="is_active" class="user-form__checkbox">
+      {{ copy.activeLabel }}
+    </mat-checkbox>
+  }
+
+  <mat-checkbox formControlName="global_scope" class="user-form__checkbox">
+    {{ copy.globalScopeLabel }}
+  </mat-checkbox>
+
+  <mat-form-field class="user-form__field">
+    <mat-label>{{ copy.journalSlugsLabel }}</mat-label>
+    <input matInput type="text" formControlName="journal_scopes" [disabled]="form.controls.global_scope.value" />
+  </mat-form-field>
+
+  @if (!isEditing()) {
+    <mat-form-field class="user-form__field">
+      <mat-label>{{ copy.initialPasswordLabel }}</mat-label>
+      <input matInput type="password" formControlName="password" autocomplete="new-password" required />
+      @if (form.controls.password.invalid && form.controls.password.touched) {
+        <mat-error>{{ copy.passwordMinLength }}</mat-error>
+      }
+    </mat-form-field>
+  }
+
+  <div class="user-form__actions">
+    <button type="button" mat-button (click)="cancelled.emit()">{{ copy.cancel }}</button>
+    <button type="submit" mat-flat-button color="primary">{{ submitLabel() }}</button>
+  </div>
+</form>

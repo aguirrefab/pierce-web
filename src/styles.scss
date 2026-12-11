@@ -1,0 +1,120 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+@use './theme-colors' as brand;
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: brand.$primary-palette,
+        tertiary: brand.$tertiary-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+/* Global design tokens and base styles for pierce-web.
+   Single light scheme: the legacy --color-* tokens below are aliased onto
+   Angular Material's M3 system variables (see https://material.angular.dev/guide/system-variables)
+   so non-Material UI stays visually consistent with Material components
+   without a second, independently-maintained color scale. */
+:root {
+  /* Color: surfaces */
+  --color-bg: var(--mat-sys-surface);
+  --color-surface: var(--mat-sys-surface-container-lowest);
+  --color-surface-raised: var(--mat-sys-surface-container-low);
+  --color-border: var(--mat-sys-outline-variant);
+
+  /* Color: text */
+  --color-text: var(--mat-sys-on-surface);
+  --color-text-muted: var(--mat-sys-on-surface-variant);
+
+  /* Color: brand / actions */
+  --color-primary: var(--mat-sys-primary);
+
+  /* Color: status (fixed light-scheme values; no dark counterpart) */
+  --color-success: #197539;
+  --color-success-bg: #e2f5e7;
+  --color-warning: #8a5a00;
+  --color-warning-bg: #fdf0d8;
+  --color-danger: #b3261e;
+  --color-danger-bg: #fbe4e2;
+  --color-info: #0b5f8a;
+  --color-info-bg: #e1f1fa;
+  --color-neutral: #5b6270;
+  --color-neutral-bg: #eceef2;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Typography */
+  --font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-size-sm: 0.8125rem;
+  --font-size-base: 0.9375rem;
+  --font-size-lg: 1.125rem;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Focus ring, derived from the brand primary */
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--mat-sys-primary) 40%, transparent);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  color-scheme: light;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Shared inline "loading" row: a small mat-progress-spinner next to its label. */
+.loading-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}

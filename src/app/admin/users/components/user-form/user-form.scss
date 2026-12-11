@@ -1,0 +1,20 @@
+.user-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.user-form__field {
+  width: 100%;
+}
+
+.user-form__checkbox {
+  margin-bottom: var(--space-2);
+}
+
+.user-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
